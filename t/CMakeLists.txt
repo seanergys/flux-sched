@@ -82,6 +82,7 @@ set(ALL_TESTS
   t3040-jgf-shorthand-match-format.t
   t3041-jgf-shorthand-load-format.t
   t3042-storage-node.t
+  t3043-resource-comparison.t
   t3044-resource-rabbit-cancel.t
   t3045-resource-flexible-largest-fit.t
   t3046-nslots.t
