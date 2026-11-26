@@ -1708,9 +1708,10 @@ static int init_resource_graph (std::shared_ptr<resource_ctx_t> &ctx)
         return rc;
     }
 
-    // Create a writers object for matched vertices and edges.
+    // Create a writers object for matched vertices and edges
+    int emit_nslots = ctx->opts.get_opt ().get_emit_nslots ().value_or (-1);
     if (!(ctx->writers = match_writers_factory_t::create (
-              match_writers_factory_t::get_writers_type (*match_format)))) {
+              match_writers_factory_t::get_writers_type (*match_format), emit_nslots))) {
         flux_log (ctx->h,
                   LOG_ERR,
                   "%s: error creating match writer with: %s",
